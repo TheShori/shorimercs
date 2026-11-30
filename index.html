@@ -70,7 +70,8 @@
     import { useMissionR1, R1IntegrationBar, R1CredentialCard, R1DeliveryPanel } from './r1-operaciones-ui.js?v=10-cuota';
     import { cleanPhoneInput, preparePhoneInput } from './r1-phone-input.mjs?v=19';
     import { R1ReceiptPanel } from './r1-entregas-panel.mjs?v=18';
-    import { R1FinanceReport } from './r1-finance-report.mjs?v=26';
+    import { R1MissionHistory } from './r1-mission-history.mjs?v=28';
+        import { R1FinanceReport } from './r1-finance-report.mjs?v=26';
     import { R1MissionCalendar } from './r1-mission-calendar.mjs?v=21';
     import { R1WorkerRanking } from './r1-worker-ranking.mjs?v=22';
 
@@ -3899,6 +3900,7 @@
                                 </div>
                               </div>
 
+                              {isCreatorSession && <R1MissionHistory authUser={authUser} mission={m} />}
                               {!isCompactView && (
                                 <>
                                   {renderMissionChecklistBlock(m)}
