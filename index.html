@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <link rel="stylesheet" href="./r1-mobile.css?v=31" />
+<link rel="stylesheet" href="./r1-mobile-compact.css?v=53" />
 <style>body.r1-discreet .r1-private,body.r1-discreet .r1-private * {visibility:hidden!important} body.r1-discreet input,body.r1-discreet textarea,body.r1-discreet select {color:transparent!important;text-shadow:none!important} body.r1-discreet .fixed {visibility:hidden!important} body.r1-discreet [title] {pointer-events:none} body.r1-discreet [data-private] {visibility:hidden!important}</style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -79,7 +80,7 @@
     import { CountryPicker, CountryFlag, countryInfo } from './r1-countries.mjs?v=33';
     import { cleanPhoneInput, preparePhoneInput } from './r1-phone-input.mjs?v=19';
     import { R1ReceiptPanel } from './r1-entregas-panel.mjs?v=18';
-    import { AdminTools, MissionUtilities, MissionNotes, loadLabel, improvementCall } from './r1-improvements.mjs?v=50';
+    import { AdminTools, MissionUtilities, MissionNotes, loadLabel, improvementCall } from './r1-improvements.mjs?v=52';
     import { R1MissionHistory } from './r1-mission-history.mjs?v=28';
         import { R1FinanceReport } from './r1-finance-report.mjs?v=45';
     import { R1MissionCalendar } from './r1-mission-calendar.mjs?v=21';
@@ -2542,6 +2543,7 @@
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     {renderNotificationBell()}
+                    <div className="r1-bot-tools flex items-center gap-2 flex-wrap">
                     <button
                       type="button"
                       onClick={() => setIsBotModalOpen(true)}
@@ -2558,6 +2560,8 @@
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                       )}
                     </button>
+                    <AdminTools authUser={authUser} />
+                    </div>
                     <button onClick={() => setCreatorTab('tags')} className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 border border-slate-700 flex items-center gap-1.5"><Tag className="w-4 h-4" /> Etiquetas ({tags.length})</button>
                     <button onClick={() => setCreatorTab('workers')} className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 flex items-center gap-1.5">
                       <Users className="w-4 h-4 text-indigo-400" /> Mercs ({workers.length})
@@ -2594,7 +2598,7 @@
                 </div>
 
                 {isCreatorSession && ['finances','ranking'].includes(creatorTab) && <FXStatus fx={fx} period={creatorTab === 'finances' ? financeSelectedMonth : tagStatsPeriod} />}
-                {isCreatorSession && <AdminTools authUser={authUser} />}
+                
                 {creatorTab === 'ranking' ? (
                   <div className="space-y-6">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
@@ -3770,9 +3774,9 @@
                   /* ========================================================================= */
                   /* PESTAÑA PRINCIPAL: GESTIÓN DE MISIONES DEL CREADOR                        */
                   /* ========================================================================= */
-                  <div className="space-y-4">
+                  <div className="r1-mobile-missions space-y-4">
                     {/* BARRA DE FILTROS Y BUSCADOR */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 shadow">
+                    <div className="r1-mobile-filters bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 shadow">
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                           <button onClick={() => setStatusFilter('ACTIVE')} className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0 ${statusFilter === 'ACTIVE' ? 'bg-indigo-600 text-white shadow' : 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'}`}>
@@ -3814,7 +3818,7 @@
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
+                      <div className="r1-mobile-filter-fields grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-1">
                         <div className="relative sm:col-span-2 lg:col-span-1">
                           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                           <input
@@ -3840,10 +3844,10 @@
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2" aria-label="Filtros rápidos por merc">
+                    <div className="r1-mobile-mercs flex flex-wrap gap-2" aria-label="Filtros rápidos por merc">
                       {[{id:'ALL',name:'Todos'},...workers,{id:'unassigned',name:'Sin asignar'}].map(w=><button type="button" key={w.id} aria-pressed={workerFilter===w.id} onClick={()=>setWorkerFilter(workerFilter===w.id?'ALL':w.id)} className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold border ${workerFilter===w.id?'bg-indigo-600 border-indigo-400 text-white':'bg-slate-900 border-slate-700 text-slate-300'}`}>{w.id==='ALL'?'':w.id==='unassigned'?'⚠️ ':workerHeart(w)+' '}{w.name}</button>)}
                     </div>
-                    <p className="text-xs text-slate-500">📌 Las misiones fijadas aparecen primero dentro de los filtros elegidos. Solo en tu vista de admin de este navegador.</p>
+                    <p className="r1-mobile-pin-help text-xs text-slate-500">📌 Las misiones fijadas aparecen primero dentro de los filtros elegidos. Solo en tu vista de admin de este navegador.</p>
                     {comfort.warning && <p role="status" className="text-xs text-amber-300">{comfort.warning}</p>}
                     {/* LISTADO DE TARJETAS DE MISIONES DEL CREADOR */}
                     {creatorFilteredMissions.length > 0 ? (
@@ -3860,14 +3864,115 @@
                             <div data-admin-mission="true" id={"mission-"+m.id} key={m.id} className={`bg-slate-900 rounded-2xl p-4 space-y-3 shadow-xl border transition ${
                               m.status === 'En Progreso' ? 'border-amber-500/50' : m.status === 'En Pausa' ? 'border-cyan-500/40' : m.status === 'Completada' ? 'border-emerald-500/30' : 'border-slate-800'
                             }`}>
-                              <div className="flex items-center justify-between gap-2 flex-wrap">
-                                <div className="flex items-center gap-1.5 flex-wrap">
+                              <div className="r1-card-identity">
+                                <div className="flex items-center gap-1.5 flex-wrap mb-1.5">{renderMissionTags(m)}</div>
+                                <h3 className="text-base font-extrabold text-white"><span className="r1-private">{m.missionTitle}</span></h3>
+                                <div className="flex items-center gap-2 flex-wrap mt-1 text-xs text-slate-300">
+                                  <span>Cliente: <strong className="text-white"><span className="r1-private">{m.clientName}</span></strong></span>
+                                  {(m.clientPhone || m.clientContact) && (
+                                    <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[10px] font-mono">
+                                      📱 <span className="r1-private">{formatPhoneDisplay(m.clientPhone || m.clientContact)}</span>
+                                    </span>
+                                  )}
+                                  {effectiveMs > 0 && (
+                                    <span className="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] font-bold flex items-center gap-1">
+                                      <Timer className="w-3 h-3" /> {formatDuration(effectiveMs)}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+
+                              <div className="r1-card-heading flex items-center justify-between gap-2 flex-wrap">
+                                <div className="r1-card-status flex items-center gap-1.5 flex-wrap">
                                   {getStatusBadge(m.status)}
                                   {getPriorityBadge(m.priority)}
                                   {renderPaymentMethodBadge(m)}
-                                  <span className="text-[10px] text-slate-500 font-semibold">{m.monthYear}</span>
+
                                 </div>
-                                <div className="flex items-center gap-1">
+                              </div>
+
+                              <div className="r1-mobile-folds">
+                                {isCreatorSession && <div className="r1-private"><R1MissionHistory authUser={authUser} mission={m} /></div>}
+                                {isCreatorSession && <MissionNotes authUser={authUser} mission={m} />}
+                              </div>
+
+                              {!isCompactView && (
+                                <>
+                                  {renderMissionChecklistBlock(m)}
+
+                                  {IS_TEST_GITHUB ? <div className="r1-mobile-credentials r1-private"><R1CredentialCard r1={r1} mission={m} /></div> : (
+                                  <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2 text-xs">
+                                    <div className="flex items-center justify-between text-slate-400">
+                                      <span>Acceso ({m.loginMethod || 'Kabam ID'})</span>
+                                      <button onClick={() => toggleCredentials(m.id)} className="text-indigo-400 font-bold flex items-center gap-1">
+                                        {isPassVisible ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                                      </button>
+                                    </div>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                      <div className="bg-slate-900 p-2 rounded-lg flex items-center justify-between">
+                                        <span className="font-mono text-slate-200 truncate"><span className="r1-private">{m.accountUser || 'Sin usuario'}</span></span>
+                                        <button onClick={() => copyToClipboard(m.accountUser, 'Usuario')} className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-[10px] font-bold ml-2 shrink-0">Copiar</button>
+                                      </div>
+                                      <div className="bg-slate-900 p-2 rounded-lg flex items-center justify-between">
+                                        <span className="font-mono text-amber-300 truncate"><span className="r1-private">{isPassVisible ? (decryptPassword(m.accountPass) || 'Sin clave') : '••••••••••'}</span></span>
+                                        <button onClick={() => copyToClipboard(decryptPassword(m.accountPass), 'Contraseña')} className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-[10px] font-bold ml-2 shrink-0">Copiar</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  )}
+
+                                  {m.instructions && (
+                                    <div className="bg-indigo-950/30 border border-indigo-500/20 rounded-xl p-2.5 text-xs text-slate-300">
+                                      <strong className="text-indigo-300">Notas:</strong> <span className="r1-private">{m.instructions}</span>
+                                    </div>
+                                  )}
+                                </>
+                              )}
+
+                              {/* Barra inferior de finanzas y reasignación rápida */}
+                              <div className="r1-card-footer pt-2 border-t border-slate-800 flex flex-col justify-between gap-2.5">
+                                <div className="r1-card-money flex items-center gap-2 text-xs flex-wrap">
+                                  <span className="px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-extrabold">
+                                    <small>Cobro</small> €<span className="r1-private">{formatMoney(m.priceTotalEUR)}</span>
+                                  </span>
+                                  <span className="px-2 py-1 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-bold">
+                                    <small>Merc</small> $<span className="r1-private">{formatMoney(displayWorkerPay)}</span> {m.isPaidToWorker ? '(Pagado)' : ''}
+                                  </span>
+                                  <span className="px-2 py-1 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-extrabold">
+                                    <small>Puro</small> €<span className="r1-private">{formatMoney(netEUR)}</span>
+                                  </span>
+                                </div>
+
+                                <div className="r1-mission-actions">
+                                  <select
+                                    aria-label="Mercenario asignado"
+                                    value={m.workerId || 'unassigned'}
+                                    onChange={(e) => handleQuickWorkerReassign(m, e.target.value)}
+                                    className={`rounded-xl px-2.5 py-1.5 text-xs font-extrabold border focus:outline-none ${
+                                      wColorMeta ? wColorMeta.selectClass : 'bg-slate-950 border-slate-700 text-slate-300'
+                                    }`}
+                                  >
+                                    <option value="unassigned">⚠️ Sin asignar</option>
+                                    {workers.map(w => <option key={w.id} value={w.id}>{workerHeart(w)} {w.name}</option>)}
+                                  </select>
+
+                                  <select
+                                    aria-label="Estado de la misión"
+                                    value={m.status}
+                                    onChange={(e) => handleCreatorQuickStatusChange(m, e.target.value)}
+                                    className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-200"
+                                  >
+                                    <option value="Pendiente">⏳ Pendiente</option>
+                                    <option value="En Progreso">⚡ En Curso</option>
+                                    <option value="En Pausa">⏸️ En Pausa</option>
+                                    <option value="Completada">✓ Completada</option>
+                                  </select>
+                                <p className="r1-workload r1-private">{assignedWorker ? loadLabel(assignedWorker,missions) : "Sin mercenario asignado"}</p>
+                                </div>
+                              </div>
+                              <div className="r1-card-admin-actions flex items-center justify-between gap-2">
+                                <span className="r1-card-month text-[10px] text-slate-500 font-semibold">{m.monthYear}</span>
+                                <div className="r1-card-buttons flex items-center gap-1">
                                   <button type="button" onClick={()=>comfort.togglePin(m.id)} aria-pressed={comfort.pins.includes(m.id)} title={comfort.pins.includes(m.id)?'Quitar chincheta':'Fijar en mi vista'} aria-label={(comfort.pins.includes(m.id)?'Dejar de fijar ':'Fijar ')+m.missionTitle} className={`min-h-[44px] min-w-[44px] rounded-lg ${comfort.pins.includes(m.id)?'bg-amber-500/20 text-amber-300':'bg-slate-800 text-slate-400'}`}>📌</button>
                                   <button
                                     onClick={() => {
@@ -3907,101 +4012,6 @@
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
-                                </div>
-                              </div>
-
-                              <div>
-                                <div className="flex items-center gap-1.5 flex-wrap mb-1.5">{renderMissionTags(m)}</div>
-                                <h3 className="text-base font-extrabold text-white"><span className="r1-private">{m.missionTitle}</span></h3>
-                                <div className="flex items-center gap-2 flex-wrap mt-1 text-xs text-slate-300">
-                                  <span>Cliente: <strong className="text-white"><span className="r1-private">{m.clientName}</span></strong></span>
-                                  {(m.clientPhone || m.clientContact) && (
-                                    <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 text-[10px] font-mono">
-                                      📱 <span className="r1-private">{formatPhoneDisplay(m.clientPhone || m.clientContact)}</span>
-                                    </span>
-                                  )}
-                                  {effectiveMs > 0 && (
-                                    <span className="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 text-[10px] font-bold flex items-center gap-1">
-                                      <Timer className="w-3 h-3" /> {formatDuration(effectiveMs)}
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-
-                              {isCreatorSession && <div className="r1-private"><R1MissionHistory authUser={authUser} mission={m} /></div>}
-                              {isCreatorSession && <MissionNotes authUser={authUser} mission={m} />}
-                              {!isCompactView && (
-                                <>
-                                  {renderMissionChecklistBlock(m)}
-
-                                  {IS_TEST_GITHUB ? <div className="r1-private"><R1CredentialCard r1={r1} mission={m} /></div> : (
-                                  <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2 text-xs">
-                                    <div className="flex items-center justify-between text-slate-400">
-                                      <span>Acceso ({m.loginMethod || 'Kabam ID'})</span>
-                                      <button onClick={() => toggleCredentials(m.id)} className="text-indigo-400 font-bold flex items-center gap-1">
-                                        {isPassVisible ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                                      </button>
-                                    </div>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                      <div className="bg-slate-900 p-2 rounded-lg flex items-center justify-between">
-                                        <span className="font-mono text-slate-200 truncate"><span className="r1-private">{m.accountUser || 'Sin usuario'}</span></span>
-                                        <button onClick={() => copyToClipboard(m.accountUser, 'Usuario')} className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-[10px] font-bold ml-2 shrink-0">Copiar</button>
-                                      </div>
-                                      <div className="bg-slate-900 p-2 rounded-lg flex items-center justify-between">
-                                        <span className="font-mono text-amber-300 truncate"><span className="r1-private">{isPassVisible ? (decryptPassword(m.accountPass) || 'Sin clave') : '••••••••••'}</span></span>
-                                        <button onClick={() => copyToClipboard(decryptPassword(m.accountPass), 'Contraseña')} className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 rounded text-[10px] font-bold ml-2 shrink-0">Copiar</button>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  )}
-
-                                  {m.instructions && (
-                                    <div className="bg-indigo-950/30 border border-indigo-500/20 rounded-xl p-2.5 text-xs text-slate-300">
-                                      <strong className="text-indigo-300">Notas:</strong> <span className="r1-private">{m.instructions}</span>
-                                    </div>
-                                  )}
-                                </>
-                              )}
-
-                              {/* Barra inferior de finanzas y reasignación rápida */}
-                              <div className="pt-2 border-t border-slate-800 flex flex-col justify-between gap-2.5">
-                                <div className="flex items-center gap-2 text-xs flex-wrap">
-                                  <span className="px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-extrabold">
-                                    Cobro: €<span className="r1-private">{formatMoney(m.priceTotalEUR)}</span>
-                                  </span>
-                                  <span className="px-2 py-1 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-bold">
-                                    Merc: $<span className="r1-private">{formatMoney(displayWorkerPay)}</span> {m.isPaidToWorker ? '(Pagado)' : ''}
-                                  </span>
-                                  <span className="px-2 py-1 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 font-extrabold">
-                                    Puro: €<span className="r1-private">{formatMoney(netEUR)}</span>
-                                  </span>
-                                </div>
-
-                                <div className="r1-mission-actions">
-                                  <select
-                                    aria-label="Mercenario asignado"
-                                    value={m.workerId || 'unassigned'}
-                                    onChange={(e) => handleQuickWorkerReassign(m, e.target.value)}
-                                    className={`rounded-xl px-2.5 py-1.5 text-xs font-extrabold border focus:outline-none ${
-                                      wColorMeta ? wColorMeta.selectClass : 'bg-slate-950 border-slate-700 text-slate-300'
-                                    }`}
-                                  >
-                                    <option value="unassigned">⚠️ Sin asignar</option>
-                                    {workers.map(w => <option key={w.id} value={w.id}>{workerHeart(w)} {w.name}</option>)}
-                                  </select>
-
-                                  <select
-                                    aria-label="Estado de la misión"
-                                    value={m.status}
-                                    onChange={(e) => handleCreatorQuickStatusChange(m, e.target.value)}
-                                    className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-200"
-                                  >
-                                    <option value="Pendiente">⏳ Pendiente</option>
-                                    <option value="En Progreso">⚡ En Curso</option>
-                                    <option value="En Pausa">⏸️ En Pausa</option>
-                                    <option value="Completada">✓ Completada</option>
-                                  </select>
-                                <p className="r1-workload r1-private">{assignedWorker ? loadLabel(assignedWorker,missions) : "Sin mercenario asignado"}</p>
                                 </div>
                               </div>
                             </div>
