@@ -3,9 +3,11 @@
 <head>
 <link rel="stylesheet" href="./r1-mobile.css?v=31" />
 <link rel="stylesheet" href="./r1-mobile-compact.css?v=53" />
+<link rel="stylesheet" href="./r1-design.css?v=57" />
+<link rel="stylesheet" href="./r1-studio.css?v=58" />
 <style>body.r1-discreet .r1-private,body.r1-discreet .r1-private * {visibility:hidden!important} body.r1-discreet input,body.r1-discreet textarea,body.r1-discreet select {color:transparent!important;text-shadow:none!important} body.r1-discreet .fixed {visibility:hidden!important} body.r1-discreet [title] {pointer-events:none} body.r1-discreet [data-private] {visibility:hidden!important}</style>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Misiones · Operaciones comerciales R1</title>
 
   <!-- CONFIGURACIÓN PWA -->
@@ -40,9 +42,9 @@
     body { -webkit-tap-highlight-color: transparent; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 select-none sm:select-auto">
+<body class="r1-studio bg-slate-950 text-slate-100 select-none sm:select-auto">
   <div id="root"></div>
-  <div id="gmerc-test-warning" style="display:none;position:fixed;left:10px;bottom:10px;z-index:9999;max-width:460px;padding:10px 14px;border-radius:10px;background:#7c2d12;color:#fff;font:600 12px/1.4 system-ui;box-shadow:0 6px 18px #0009;pointer-events:none">
+  <div id="gmerc-test-warning" style="display:none">
     🧪 OPERACIONES REALES · Avisos retenidos
   </div>
   <script>
@@ -2213,7 +2215,7 @@
         const isPaused = m.status === 'En Pausa';
 
         return (
-          <div key={m.id} className={`bg-slate-900 rounded-2xl p-4 space-y-3 shadow-xl transition ${isInProgress ? 'border-2 border-amber-500/60' : isPaused ? 'border-2 border-cyan-500/50' : isFirst ? 'border-2 border-indigo-500/50' : 'border border-slate-800'}`}>
+          <div data-worker-mission="true" key={m.id} className={`bg-slate-900 rounded-2xl p-4 space-y-3 shadow-xl transition ${isInProgress ? 'border-2 border-amber-500/60' : isPaused ? 'border-2 border-cyan-500/50' : isFirst ? 'border-2 border-indigo-500/50' : 'border border-slate-800'}`}>
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <span className={`px-2.5 py-1 rounded text-[11px] font-extrabold uppercase ${isInProgress ? 'bg-amber-500 text-slate-950' : isPaused ? 'bg-cyan-500 text-slate-950' : isFirst ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-300'}`}>
@@ -2310,13 +2312,13 @@
 
       if (!authUser) {
         return (
-          <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+          <div className="r1-login min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
             <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
               <div className="text-center space-y-2">
                 <div className="w-14 h-14 rounded-2xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-400 flex items-center justify-center mx-auto">
                   <Lock className="w-7 h-7" />
                 </div>
-                <h1 className="text-2xl font-extrabold text-white">Acceso Seguro</h1>
+                <div className="r1-login-brand">SHORI / MERCS</div><h1 className="text-2xl font-extrabold text-white">Tu próxima misión empieza aquí.</h1>
                 <p className="text-xs text-slate-400">
                   Introduce tu correo y contraseña registrados para acceder a tu panel de misiones.
                 </p>
@@ -2351,7 +2353,7 @@
       if (!r1.connected) return <div className="min-h-screen bg-slate-950 text-slate-100"><R1IntegrationBar r1={r1} /><button onClick={handleLogout}>Cerrar sesión</button></div>;
       if (!isCreatorSession && !currentIsolatedWorker) {
         return (
-          <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+          <div className="r1-login min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
             <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl text-center space-y-4 max-w-sm">
               <Lock className="w-10 h-10 text-rose-500 mx-auto" />
               <h2 className="text-white font-bold">Cuenta no asignada</h2>
@@ -2403,7 +2405,7 @@
           {IS_TEST_GITHUB && <R1IntegrationBar r1={r1} />}
           <main className="max-w-7xl mx-auto px-4 pt-6">
             {!isCreatorSession ? (
-              <div className="max-w-lg mx-auto space-y-4">
+              <div className="r1-worker-space max-w-lg mx-auto space-y-4">
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between shadow-lg">
                   <div className="flex items-center gap-3">
                     <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${getWorkerColorMeta(currentIsolatedWorker?.color).gradient} flex items-center justify-center font-extrabold text-white text-sm shadow`}>
@@ -2422,7 +2424,7 @@
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 bg-slate-900 p-1 rounded-xl border border-slate-800 gap-1">
+                <div className="r1-worker-nav grid grid-cols-3 bg-slate-900 p-1 rounded-xl border border-slate-800 gap-1">
                   <button onClick={() => setWorkerTab('queue')} className={`py-2.5 px-2 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1 ${workerTab === 'queue' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}>
                     <Sword className="w-3.5 h-3.5 shrink-0" /> <span className="truncate">Mis Misiones ({activeWorkerQueue.length})</span>
                   </button>
@@ -2535,13 +2537,14 @@
                 )}
               </div>
             ) : (
-              <div className="space-y-6">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow">
+              <div className="r1-design-shell space-y-6">
+                <div className="r1-design-header flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow">
                   <div>
-                    <h1 className="text-xl font-extrabold text-white flex items-center gap-2"><Crown className="w-6 h-6 text-emerald-400" /> Panel Maestro del Creador</h1>
-                    <p className="text-xs text-slate-400 mt-1">Protegido con <strong className="text-emerald-400">Firebase Auth</strong> • Cobros en <strong className="text-emerald-400">Euros (€)</strong> (<span className="text-rose-400 font-bold">Bizum</span> / <span className="text-blue-400 font-bold">PayPal</span>).</p>
+                    <div className="r1-design-wordmark">SHORI<span> / </span>MERCS</div>
+                    <h1 className="text-xl font-extrabold text-white flex items-center gap-2">Centro de operaciones</h1>
+                    <p className="text-xs text-slate-400 mt-1">Tus misiones, tu equipo y tus resultados.</p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="r1-design-header-actions flex flex-wrap items-center gap-2">
                     {renderNotificationBell()}
                     <div className="r1-bot-tools flex items-center gap-2 flex-wrap">
                     <button
@@ -2583,12 +2586,12 @@
                   </div>
                 </div>
 
-                <div className="flex bg-slate-900 p-1 rounded-xl border border-slate-800 max-w-3xl overflow-x-auto no-scrollbar">
-                  <button onClick={() => setCreatorTab('missions')} className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition whitespace-nowrap ${creatorTab === 'missions' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}>📋 Gestión de Misiones</button>
-                  <button onClick={() => { setTagStatsPeriod(getSalesCurrentMonth()); setCreatorTab('ranking'); }} className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition whitespace-nowrap ${creatorTab === 'ranking' ? 'bg-amber-500 text-slate-950 font-extrabold' : 'text-slate-400 hover:text-slate-200'}`}>🏆 Top Ventas y Clientes</button>
-                  <button onClick={() => { setFinanceSelectedMonth(getSalesCurrentMonth()); setCreatorTab('finances'); }} className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition whitespace-nowrap ${creatorTab === 'finances' ? 'bg-emerald-600 text-slate-950 font-extrabold' : 'text-slate-400 hover:text-slate-200'}`}>💶 Finanzas Mensuales</button>
-                  <button onClick={() => setCreatorTab('workers')} className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center justify-center gap-1.5 ${creatorTab === 'workers' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
-                    <span>👥 Gestión de Mercs</span>
+                <div className="r1-design-nav flex bg-slate-900 p-1 rounded-xl border border-slate-800 max-w-3xl overflow-x-auto no-scrollbar" aria-label="Secciones del panel">
+                  <button onClick={() => setCreatorTab('missions')} aria-current={creatorTab === 'missions' ? 'page' : undefined} className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition whitespace-nowrap ${creatorTab === 'missions' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}><ListChecks className="w-4 h-4" /> Misiones</button>
+                  <button onClick={() => { setTagStatsPeriod(getSalesCurrentMonth()); setCreatorTab('ranking'); }} aria-current={creatorTab === 'ranking' ? 'page' : undefined} className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition whitespace-nowrap ${creatorTab === 'ranking' ? 'bg-amber-500 text-slate-950 font-extrabold' : 'text-slate-400 hover:text-slate-200'}`}><TrendingUp className="w-4 h-4" /> Ventas y clientes</button>
+                  <button onClick={() => { setFinanceSelectedMonth(getSalesCurrentMonth()); setCreatorTab('finances'); }} aria-current={creatorTab === 'finances' ? 'page' : undefined} className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition whitespace-nowrap ${creatorTab === 'finances' ? 'bg-emerald-600 text-slate-950 font-extrabold' : 'text-slate-400 hover:text-slate-200'}`}><BarChart3 className="w-4 h-4" /> Finanzas</button>
+                  <button onClick={() => setCreatorTab('workers')} aria-current={creatorTab === 'workers' ? 'page' : undefined} className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold transition whitespace-nowrap flex items-center justify-center gap-1.5 ${creatorTab === 'workers' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}>
+                    <Users className="w-4 h-4" /><span>Mercs</span>
                     {totalPendingAllWorkersUSD > 0 && (
                       <span className={`px-1.5 py-0.2 rounded text-[10px] font-extrabold ${creatorTab === 'workers' ? 'bg-emerald-400 text-slate-950' : 'bg-emerald-500/20 text-emerald-300'}`}>
                         $<span className="r1-private">{formatMoney(totalPendingAllWorkersUSD)}</span>
@@ -2600,11 +2603,11 @@
                 {isCreatorSession && ['finances','ranking'].includes(creatorTab) && <FXStatus fx={fx} period={creatorTab === 'finances' ? financeSelectedMonth : tagStatsPeriod} />}
                 
                 {creatorTab === 'ranking' ? (
-                  <div className="space-y-6">
+                  <div className="r1-view r1-sales-view space-y-6">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-2xl p-4">
                       <div>
                         <h3 className="font-extrabold text-white text-base flex items-center gap-2">
-                          <TrendingUp className="w-5 h-5 text-emerald-400" /> Estadísticas de Ventas y Clientes VIP
+                          <TrendingUp className="w-5 h-5 text-emerald-400" /> Ventas y clientes
                         </h3>
                         <p className="text-xs text-slate-400 mt-0.5">Consulta de un vistazo tus misiones más rentables y los clientes que más te contratan.</p>
                       </div>
@@ -2938,7 +2941,7 @@
                     )}
                   </div>
                 ) : creatorTab === 'tags' ? (
-                  <div className="space-y-6">
+                  <div className="r1-view r1-tags-view space-y-6">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       {/* COLUMNA 1: GESTIÓN DE ETIQUETAS */}
                       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-5 h-fit">
@@ -3090,12 +3093,12 @@
                   /* ========================================================================= */
                   /* NUEVA PESTAÑA DE FINANZAS MENSUALES INTERACTIVA CON GRÁFICOS Y ANALÍTICA   */
                   /* ========================================================================= */
-                  <div className="space-y-6">
+                  <div className="r1-view r1-finance-view space-y-6">
                     {/* CABECERA CON SELECTOR INTERACTIVO DE MESES */}
                     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xl">
                       <div>
                         <h2 className="text-lg font-extrabold text-white flex items-center gap-2">
-                          <BarChart3 className="w-5 h-5 text-emerald-400" /> Panel Financiero e Inteligencia de Negocio
+                          <BarChart3 className="w-5 h-5 text-emerald-400" /> Finanzas mensuales
                         </h2>
                         <p className="text-xs text-slate-400 mt-0.5">
                           Elige un periodo en el desplegable o pulsa una barra del gráfico. Cada mes conserva su propio cambio USD → EUR.
@@ -3121,7 +3124,7 @@
                     <MonthComparison missions={missions.filter(m => !isTestClient(m.clientName))} month={financeSelectedMonth} fxState={fx.state} workers={workers} />
 
                     {/* 4 TARJETAS KPI RESUMEN EJECUTIVO */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="r1-finance-kpis grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                       <div className="bg-gradient-to-br from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-2xl p-5 space-y-2 shadow-lg">
                         <div className="flex items-center justify-between text-xs font-bold uppercase text-emerald-300">
                           <span>Ingresos Brutos</span>
@@ -3613,7 +3616,7 @@
                   /* ========================================================================= */
                   /* PESTAÑA GESTIÓN DE MERCS + LIQUIDACIÓN Y PAGOS INTEGRADOS                 */
                   /* ========================================================================= */
-                  <div className="space-y-6">
+                  <div className="r1-view r1-team-view space-y-6">
                     {/* BLOQUE 1: LIQUIDACIÓN Y PAGOS A MERCENARIOS (MOVIDO AQUÍ) */}
                     <div className="bg-slate-900 border border-emerald-500/30 rounded-2xl p-5 space-y-4 shadow-xl">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
@@ -3669,13 +3672,13 @@
                     {/* BLOQUE 2: GESTIÓN Y RENDIMIENTO DE MERCENARIOS */}
                     <div className="flex items-center justify-between bg-slate-900 border border-slate-800 p-4 rounded-2xl">
                       <div>
-                        <h3 className="font-extrabold text-white text-base">Gestión y Rendimiento de Mercenarios</h3>
+                        <h3 className="font-extrabold text-white text-base">Tu equipo</h3>
                         <p className="text-xs text-slate-400">Consulta los perfiles y las liquidaciones registradas. Archivar conserva el historial de pagos.</p>
                       </div>
                       <button disabled title="Las altas y los cambios de cuenta Firebase requieren vinculación previa" onClick={() => { setEditingWorker(null); setWorkerForm({ name: '', email: '', specialty: '', color: WORKER_COLOR_OPTIONS[0].id }); setIsWorkerModalOpen(true); }} className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl flex items-center gap-1.5"><Plus className="w-4 h-4" /> Nuevo Mercenario</button>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="r1-team-grid grid grid-cols-1 md:grid-cols-3 gap-4">
                       {workers.map(w => {
                         const wColor = getWorkerColorMeta(w.color);
                         const stats = workerPerformanceStats[w.id] || { completedThisMonth: 0, activeQueue: 0, totalHistoricalUSD: 0, avgCompletionTime: 'N/D' };
@@ -3774,7 +3777,7 @@
                   /* ========================================================================= */
                   /* PESTAÑA PRINCIPAL: GESTIÓN DE MISIONES DEL CREADOR                        */
                   /* ========================================================================= */
-                  <div className="r1-mobile-missions space-y-4">
+                  <div className="r1-view r1-mobile-missions space-y-4">
                     {/* BARRA DE FILTROS Y BUSCADOR */}
                     <div className="r1-mobile-filters bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 shadow">
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -4036,7 +4039,7 @@
           {/* MODAL: CREAR / EDITAR MISIÓN                                              */}
           {/* ========================================================================= */}
           {isMissionModalOpen && (
-            <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div className="r1-studio-modal fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
               <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl my-8 max-h-[92vh] overflow-y-auto">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                   <h3 className="text-base font-extrabold text-white flex items-center gap-2">
@@ -4317,7 +4320,7 @@
           {/* MODAL: CREAR / EDITAR MERCENARIO                                          */}
           {/* ========================================================================= */}
           {isWorkerModalOpen && (
-            <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="r1-studio-modal fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                   <h3 className="text-base font-extrabold text-white">{editingWorker ? 'Editar perfil' : 'Perfiles vinculados'}</h3>
@@ -4367,7 +4370,7 @@
           {/* MODAL: CONFIRMAR FINALIZACIÓN DE MISIÓN (MERCENARIO)                      */}
           {/* ========================================================================= */}
           {completingMission && (
-            <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="r1-studio-modal fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
               <form onSubmit={handleConfirmCompleteMission} className="bg-slate-900 border border-emerald-500/40 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
                 <h3 className="text-base font-extrabold text-white flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400" /> Finalizar "<span className="r1-private">{completingMission.missionTitle}</span>"
@@ -4397,7 +4400,7 @@
           {/* MODAL: CONFIGURACIÓN DEL BOT DE WHATSAPP (MAKE.COM WEBHOOK)               */}
           {/* ========================================================================= */}
           {isBotModalOpen && (
-            <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="r1-studio-modal fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
               <form onSubmit={handleSaveBotSettings} className="bg-slate-900 border border-cyan-500/40 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl text-xs">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                   <h3 className="text-base font-extrabold text-white flex items-center gap-2">
@@ -4449,7 +4452,7 @@
           {/* MODALES DE CONFIRMACIÓN DE BORRADO                                        */}
           {/* ========================================================================= */}
           {(missionToDelete || workerToDelete || tagToDelete) && (
-            <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="r1-studio-modal fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
               <div className="bg-slate-900 border border-rose-500/40 rounded-3xl max-w-sm w-full p-6 space-y-4 text-center shadow-2xl">
                 <Trash2 className="w-10 h-10 text-rose-500 mx-auto" />
                 <h3 className="text-base font-extrabold text-white">¿Confirmar eliminación?</h3>
